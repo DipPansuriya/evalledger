@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use evalledger in your work, please cite this software."
+type: software
+title: "evalledger: Evaluation Accounting Auditor"
+authors:
+  - family-names: Pansuriya
+    given-names: Dip
+version: 0.1.0
+repository-code: "https://github.com/DipPansuriya/evalledger"
+license: MIT
+abstract: >-
+  Manifest-backed accounting for fixed-population binary evaluations, with
+  exact metrics, fail-closed reconciliation, harness adapters, and a
+  deterministic synthetic fault corpus.

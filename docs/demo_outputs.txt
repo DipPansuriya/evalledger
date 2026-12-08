@@ -1,0 +1,316 @@
+evalledger v0.1.0 release smoke outputs
+Run commands from the repository root with .[dev,demo] installed.
+corpus includes export_loss and resume; these are synthetic fixtures.
+Inspect output comes from a real mockllm/model .eval archive.
+lm-eval output uses the source-verified schema-fixture alternative,
+NOT an lm-eval model execution. See each artifact's provenance.json.
+Generation commands require new output folders.
+
+$ .venv/bin/python -m evalledger corpus --run-all
+Synthetic accounting fixtures; no model or HTTP calls.
+
+Scenario: clean
+evalledger accounting report
+total_intended: 10
+scored: 10
+duplicates_removed: 0
+SCORED_CORRECT: 6
+SCORED_INCORRECT: 4
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 60.00% (3/5)
+coverage: 100.00% (1/1)
+zero_policy_accuracy: 60.00% (3/5)
+missing_outcome_bounds: [60.00% (3/5), 60.00% (3/5)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+Scenario: benign_retries
+evalledger accounting report
+total_intended: 10
+scored: 10
+duplicates_removed: 0
+SCORED_CORRECT: 6
+SCORED_INCORRECT: 4
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 60.00% (3/5)
+coverage: 100.00% (1/1)
+zero_policy_accuracy: 60.00% (3/5)
+missing_outcome_bounds: [60.00% (3/5), 60.00% (3/5)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+Scenario: export_loss
+evalledger accounting report
+total_intended: 10
+scored: 8
+duplicates_removed: 0
+SCORED_CORRECT: 6
+SCORED_INCORRECT: 2
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 2
+scored_accuracy: 75.00% (3/4)
+coverage: 80.00% (4/5)
+zero_policy_accuracy: 60.00% (3/5)
+missing_outcome_bounds: [60.00% (3/5), 80.00% (4/5)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+Scenario: timeouts
+evalledger accounting report
+total_intended: 10
+scored: 6
+duplicates_removed: 0
+SCORED_CORRECT: 6
+SCORED_INCORRECT: 0
+FAILED: 4
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 100.00% (1/1)
+coverage: 60.00% (3/5)
+zero_policy_accuracy: 60.00% (3/5)
+missing_outcome_bounds: [60.00% (3/5), 100.00% (1/1)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+Scenario: retry_selection
+evalledger accounting report
+total_intended: 10
+scored: 10
+duplicates_removed: 0
+SCORED_CORRECT: 10
+SCORED_INCORRECT: 0
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 100.00% (1/1)
+coverage: 100.00% (1/1)
+zero_policy_accuracy: 100.00% (1/1)
+missing_outcome_bounds: [100.00% (1/1), 100.00% (1/1)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+Scenario: fail_fast
+evalledger accounting report
+total_intended: 10
+scored: 4
+duplicates_removed: 0
+SCORED_CORRECT: 4
+SCORED_INCORRECT: 0
+FAILED: 1
+UNSCORED: 0
+UNOBSERVED: 5
+scored_accuracy: 100.00% (1/1)
+coverage: 40.00% (2/5)
+zero_policy_accuracy: 40.00% (2/5)
+missing_outcome_bounds: [40.00% (2/5), 100.00% (1/1)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+Scenario: resume
+evalledger accounting report
+total_intended: 10
+scored: 10
+duplicates_removed: 5
+SCORED_CORRECT: 6
+SCORED_INCORRECT: 4
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 60.00% (3/5)
+coverage: 100.00% (1/1)
+zero_policy_accuracy: 60.00% (3/5)
+missing_outcome_bounds: [60.00% (3/5), 60.00% (3/5)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+Scenario: unscored
+evalledger accounting report
+total_intended: 10
+scored: 8
+duplicates_removed: 0
+SCORED_CORRECT: 4
+SCORED_INCORRECT: 4
+FAILED: 0
+UNSCORED: 2
+UNOBSERVED: 0
+scored_accuracy: 50.00% (1/2)
+coverage: 80.00% (4/5)
+zero_policy_accuracy: 40.00% (2/5)
+missing_outcome_bounds: [40.00% (2/5), 60.00% (3/5)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+Scenario: multiplicity
+evalledger accounting report
+total_intended: 20
+scored: 20
+duplicates_removed: 0
+SCORED_CORRECT: 12
+SCORED_INCORRECT: 8
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 60.00% (3/5)
+coverage: 100.00% (1/1)
+zero_policy_accuracy: 60.00% (3/5)
+missing_outcome_bounds: [60.00% (3/5), 60.00% (3/5)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+Scenario: mixed_cache
+evalledger accounting report
+total_intended: 10
+scored: 10
+duplicates_removed: 0
+SCORED_CORRECT: 6
+SCORED_INCORRECT: 4
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 60.00% (3/5)
+coverage: 100.00% (1/1)
+zero_policy_accuracy: 60.00% (3/5)
+missing_outcome_bounds: [60.00% (3/5), 60.00% (3/5)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+$ .venv/bin/python examples/adapter_smoke.py --adapter inspect --output demo-artifacts/release-smoke/inspect
+Real Inspect mockllm: 4 scored samples; 50% accuracy; archive saved.
+
+$ .venv/bin/python -m evalledger reconcile --adapter inspect --manifest demo-artifacts/release-smoke/inspect/manifest.json --logs demo-artifacts/release-smoke/inspect/inspect-smoke.eval --metric match
+evalledger accounting report
+total_intended: 4
+scored: 4
+duplicates_removed: 0
+SCORED_CORRECT: 2
+SCORED_INCORRECT: 2
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 50.00% (1/2)
+coverage: 100.00% (1/1)
+zero_policy_accuracy: 50.00% (1/2)
+missing_outcome_bounds: [50.00% (1/2), 50.00% (1/2)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: observed
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+$ .venv/bin/python examples/adapter_smoke.py --adapter lm-eval --output demo-artifacts/release-smoke/lm-eval
+lm-eval schema fixture (not a harness run): 4 documents, 8 filter rows.
+none: 25% accuracy; uppercase: 50%; both: 100% coverage, 0 duplicates.
+
+$ .venv/bin/python -m evalledger reconcile --adapter lm-eval --manifest demo-artifacts/release-smoke/lm-eval/manifest.json --logs demo-artifacts/release-smoke/lm-eval/samples_four_sample_2026-12-07T00-00-00.jsonl --metric exact_match --filter none
+evalledger accounting report
+total_intended: 4
+scored: 4
+duplicates_removed: 0
+SCORED_CORRECT: 1
+SCORED_INCORRECT: 3
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 25.00% (1/4)
+coverage: 100.00% (1/1)
+zero_policy_accuracy: 25.00% (1/4)
+missing_outcome_bounds: [25.00% (1/4), 25.00% (1/4)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.
+
+$ .venv/bin/python -m evalledger reconcile --adapter lm-eval --manifest demo-artifacts/release-smoke/lm-eval/manifest.json --logs demo-artifacts/release-smoke/lm-eval/samples_four_sample_2026-12-07T00-00-00.jsonl --metric exact_match --filter uppercase
+evalledger accounting report
+total_intended: 4
+scored: 4
+duplicates_removed: 0
+SCORED_CORRECT: 2
+SCORED_INCORRECT: 2
+FAILED: 0
+UNSCORED: 0
+UNOBSERVED: 0
+scored_accuracy: 50.00% (1/2)
+coverage: 100.00% (1/1)
+zero_policy_accuracy: 50.00% (1/2)
+missing_outcome_bounds: [50.00% (1/2), 50.00% (1/2)]
+completeness:
+  manifest: observed
+  accounting: derived
+  attempt_history: unknown
+  cache_provenance: unknown
+  run_lineage: unknown
+Zero-policy assigns unresolved outcomes zero; bounds are not confidence intervals.
+Observed telemetry does not establish a complete HTTP attempt history.

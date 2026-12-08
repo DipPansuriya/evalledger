@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evalledger"
+version = "0.1.0"
+description = "Manifest-backed accounting for binary evaluation results"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+
+[project.scripts]
+evalledger = "evalledger.cli:main"
+
+[project.urls]
+Repository = "https://github.com/DipPansuriya/evalledger"
+Issues = "https://github.com/DipPansuriya/evalledger/issues"
+
+[project.optional-dependencies]
+inspect = ["inspect-ai==0.3.295"]
+# NumPy 2.4+ stubs require Python 3.12; keep the demo compatible with our
+# Python 3.11 mypy target even when installed on a newer interpreter.
+demo = ["inspect-ai==0.3.295", "openai==3.4.0", "numpy<2.4"]
+dev = [
+  "pytest>=8,<10",
+  "ruff>=0.9,<1",
+  "mypy>=1.14,<2",
+  "build>=1.2,<2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evalledger"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-config", "--strict-markers", "--import-mode=importlib"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
