@@ -36,6 +36,16 @@ CITATION.cff
 
 ## Install and run
 
+Install the published release from [PyPI](https://pypi.org/project/evalledger/):
+
+```bash
+python -m pip install evalledger==0.1.0
+evalledger corpus --run-all
+```
+
+For the Inspect adapter, install `evalledger[inspect]==0.1.0`.
+For development and the source-checkout examples:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
