@@ -6,6 +6,8 @@ authors:
   - family-names: Pansuriya
     given-names: Dip
 version: 0.1.0
+date-released: "2026-12-08"
+doi: "10.5281/zenodo.24987398"
 repository-code: "https://github.com/DipPansuriya/evalledger"
 license: MIT
 abstract: >-

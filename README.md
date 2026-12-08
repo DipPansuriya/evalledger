@@ -394,4 +394,5 @@ percentages and reduced fractions, such as `60.00% (3/5)`.
 
 MIT licensed; see `LICENSE`. Source:
 [DipPansuriya/evalledger](https://github.com/DipPansuriya/evalledger).
-Citation metadata is in `CITATION.cff`. No DOI has been minted.
+Citation metadata is in `CITATION.cff`. The archived v0.1.0 source is available
+at [doi:10.5281/zenodo.24987398](https://doi.org/10.5281/zenodo.24987398).
